@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IELTS 机考模拟系统</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="logo" href="index.html"><span class="logo-badge">IELTS</span><span>机考模拟系统</span></a>
+    </div>
+    <div class="topbar-right">
+      <a class="btn btn-light" href="listening.html">听力</a>
+      <a class="btn btn-light" href="reading.html">阅读</a>
+      <a class="btn btn-light" href="writing.html">写作</a>
+    </div>
+  </header>
+
+  <!-- 主视觉 -->
+  <section class="home-hero">
+    <h1>IELTS 机考模拟系统</h1>
+    <p>高度还原雅思机考真实界面与操作流程，支持听力、阅读、写作三大模块，可自由导入你自己的题目进行练习。</p>
+    <div class="hero-tags">
+      <span>🎧 听力 40 分钟</span>
+      <span>📖 阅读 60 分钟</span>
+      <span>✍️ 写作 60 分钟</span>
+      <span>📥 支持导入自定义题目</span>
+      <span>📊 自动批改与答案解析</span>
+    </div>
+  </section>
+
+  <main class="home-main">
+    <!-- 模块卡片 -->
+    <div class="module-cards">
+      <a class="module-card" href="listening.html">
+        <div class="card-icon">🎧</div>
+        <h2>听力 Listening</h2>
+        <p class="card-desc">模拟机考听力：分段音频播放、实时答题卡、剩余时间提示，交卷后自动批改。</p>
+        <span class="card-btn">进入听力模拟 →</span>
+      </a>
+      <a class="module-card" href="reading.html">
+        <div class="card-icon">📖</div>
+        <h2>阅读 Reading</h2>
+        <p class="card-desc">原文与题目分栏显示，支持填空、单选、TRUE/FALSE/NOT GIVEN、匹配等题型。</p>
+        <span class="card-btn">进入阅读模拟 →</span>
+      </a>
+      <a class="module-card" href="writing.html">
+        <div class="card-icon">✍️</div>
+        <h2>写作 Writing</h2>
+        <p class="card-desc">Task 1 / Task 2 双任务，实时字数统计与倒计时，交卷后对照范文自查。</p>
+        <span class="card-btn">进入写作模拟 →</span>
+      </a>
+    </div>
+
+    <!-- 使用说明 -->
+    <section class="home-section">
+      <h2>📥 如何导入自己的题目</h2>
+      <div class="steps-grid">
+        <div class="step-item"><div class="step-num">1</div><p>打开对应模块页面（听力 / 阅读 / 写作）</p></div>
+        <div class="step-item"><div class="step-num">2</div><p>点击顶栏「导入题目」按钮</p></div>
+        <div class="step-item"><div class="step-num">3</div><p>上传 JSON 文件，或直接粘贴文本格式的题目</p></div>
+        <div class="step-item"><div class="step-num">4</div><p>点击「解析并加载」，即可开始机考模拟</p></div>
+      </div>
+      <p style="font-size:13.5px;color:var(--c-text-light);margin-top:10px">💡 导入后可将当前试卷保存在浏览器中，下次打开页面可一键「继续考试」；也可以先点击「加载内置示例」体验完整流程。</p>
+    </section>
+
+    <!-- 题目格式 -->
+    <section class="home-section">
+      <h2>📄 题目格式说明</h2>
+      <div class="format-cols">
+        <div>
+          <h3>方式一：JSON 文件（推荐，功能最全）</h3>
+          <p style="font-size:13.5px;color:var(--c-text-light);margin-bottom:8px">支持音频、图表、匹配题、逐题解析、各题分值等完整功能。结构如下：</p>
+          <div class="code-block">{
+  "title": "测试名称",
+  "duration_minutes": 40,
+  "sections": [
+    {
+      "title": "Section 1",
+      "instructions": "说明文字",
+      "audio_url": "音频文件或链接",
+      "passage": "阅读原文",
+      "questions": [
+        {
+          "type": "fill_blank | multiple_choice |
+                   true_false_not_given | matching ...",
+          "question": "题目内容（____ 表示填空）",
+          "options": ["A. 选项1", "B. 选项2"],
+          "answer": "B",
+          "explanation": "解析（可选）",
+          "score": 1
+        }
+      ]
+    }
+  ]
+}</div>
+          <p style="font-size:13.5px;color:var(--c-text-light);margin-top:8px">写作模块使用 <b>tasks</b> 字段（见 samples/writing_sample.json）。匹配题使用 <b>options</b> + <b>items</b>。答案支持 <b>|</b> 分隔多个可接受答案（如 "centre|center"）。</p>
+        </div>
+        <div>
+          <h3>方式二：纯文本粘贴（快速上手）</h3>
+          <p style="font-size:13.5px;color:var(--c-text-light);margin-bottom:8px">无需懂 JSON，按以下简单格式粘贴即可：</p>
+          <div class="code-block">## 我的听力测试
+时长: 40分钟
+
+### Section 1 - Questions 1-5
+Complete the notes below.
+
+1. Customer name: ____
+答案: Sarah
+
+2. What kind of room?
+A) A single room
+B) A double room
+C) A family room
+答案: B
+
+3. TRUE/FALSE/NOT GIVEN 自动识别
+答案: TRUE</div>
+          <p style="font-size:13.5px;color:var(--c-text-light);margin-top:8px">规则：<b>##</b> 标题、<b>###</b> 分段、<b>1.</b> 编号题目、<b>A) 文本</b> 选项、<b>答案: X</b> 标注答案；支持 TRUE/FALSE/NOT GIVEN 自动识别；听力可在分段后写 <b>音频: 链接</b>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 我的试卷库 -->
+    <section class="home-section" id="bankSection">
+      <h2>📚 我的试卷库（本地数据库）</h2>
+      <p style="font-size:13.5px;color:var(--c-text-light);margin-bottom:12px">在模块页面点击顶栏「📚 题库」可保存多套试卷（含听力分段音频），载入后可继续使用。</p>
+      <div class="bank-overview" id="bankOverview"></div>
+      <div class="bank-recent" id="bankRecent"></div>
+    </section>
+
+    <!-- 示例文件下载 -->
+    <section class="home-section">
+      <h2>📦 示例题目文件</h2>
+      <p style="font-size:13.5px;color:var(--c-text-light);margin-bottom:10px">可直接下载并在「导入题目」中上传使用，或作为模板改写为自己的题目。</p>
+      <div class="sample-download">
+        <a class="btn btn-ghost" href="samples/listening_sample.json" download="listening_sample.json">⬇ 听力示例 JSON</a>
+        <a class="btn btn-ghost" href="samples/reading_sample.json" download="reading_sample.json">⬇ 阅读示例 JSON</a>
+        <a class="btn btn-ghost" href="samples/writing_sample.json" download="writing_sample.json">⬇ 写作示例 JSON</a>
+      </div>
+    </section>
+
+    <footer style="text-align:center;padding:22px 0 10px;font-size:12.5px;color:var(--c-text-light)">
+      IELTS 机考模拟系统 · 纯前端实现 · 所有数据保存在本地浏览器中
+      <div style="margin-top:8px;font-weight:600;color:var(--c-primary)">© 2026 Riley Bite · 保留所有权利 · 未经授权不得二次分发</div>
+      <div style="margin-top:4px;font-size:12px">本软件仅供个人学习与备考练习使用，与雅思官方机构无关。</div>
+    </footer>
+  </main>
+
+  <script src="js/db.js"></script>
+  <script>
+    // 首页试卷库概览
+    (function () {
+      var MODS = [
+        { m: 'listening', name: '听力', icon: '🎧', href: 'listening.html' },
+        { m: 'reading', name: '阅读', icon: '📖', href: 'reading.html' },
+        { m: 'writing', name: '写作', icon: '✍️', href: 'writing.html' }
+      ];
+      function render() {
+        if (!window.IELTS_DB) return;
+        window.IELTS_DB.list().then(function (records) {
+          var all = records || [];
+          var box = document.getElementById('bankOverview');
+          if (!box) return;
+          var html = '';
+          MODS.forEach(function (mod) {
+            var list = all.filter(function (r) { return r.module === mod.m; });
+            html += '<div class="bank-card"><div class="bc-num">' + list.length + '</div>' +
+              '<div class="bc-lbl">' + mod.icon + ' ' + mod.name + ' 试卷</div>' +
+              '<a class="btn btn-sm btn-primary" href="' + mod.href + '">进入管理</a></div>';
+          });
+          box.innerHTML = html;
+          var recent = document.getElementById('bankRecent');
+          var sorted = all.slice().sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); }).slice(0, 5);
+          if (sorted.length) {
+            var rh = '<b>最近保存：</b>';
+            sorted.forEach(function (r) {
+              var mod = MODS.find(function (x) { return x.m === r.module; });
+              rh += '<div class="br-item"><span>' + (mod ? mod.icon + ' ' : '') + r.title + '</span>' +
+                '<span style="color:var(--c-text-light)">' + new Date(r.updatedAt).toLocaleString() + '</span></div>';
+            });
+            recent.innerHTML = rh;
+          }
+        }).catch(function () {});
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', render);
+      } else { render(); }
+    })();
+  </script>
+</body>
+</html>

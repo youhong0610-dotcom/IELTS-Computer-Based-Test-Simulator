@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>听力 Listening · IELTS 机考模拟</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="logo" href="index.html"><span class="logo-badge">IELTS</span><span>听力模拟</span></a>
+      <span class="test-title" id="testTitle">未加载题目</span>
+      <div id="timerControls"></div>
+    </div>
+    <div class="topbar-center">
+      <div class="timer-box"><span class="timer-icon">⏱</span><span class="timer" id="timer">40:00</span></div>
+      <span class="status-badge" id="statusBadge">未开始</span>
+      <div id="modeToggle"></div>
+    </div>
+    <div class="topbar-right">
+      <button class="btn btn-light" id="btnAudio">🎵 音频</button>
+      <button class="btn btn-light" id="btnBank">📚 题库</button>
+      <button class="btn btn-light" id="btnSave">💾 保存进度</button>
+      <button class="btn btn-light" id="btnImport">📥 导入题目</button>
+      <button class="btn btn-accent" id="btnSubmit">📤 交卷</button>
+    </div>
+  </header>
+
+  <!-- 考试布局 -->
+  <div class="test-layout" id="testLayout">
+    <!-- 主面板：音频 + 分段内容 -->
+    <section class="panel" id="mainPanel">
+      <div id="audioPlayerBox"></div>
+      <div id="sectionTabs"></div>
+      <div id="sectionContent">
+        <div class="empty-state" style="text-align:center;padding:80px 20px;color:var(--c-text-light)">
+          <div style="font-size:52px">🎧</div>
+          <h2 style="margin:14px 0 8px;color:var(--c-primary)">听力模拟考试</h2>
+          <p>点击右上角「导入题目」加载试题，或「加载内置示例」快速体验。</p>
+          <p style="margin-top:8px;font-size:13px">听力考试共约 40 分钟（含 10 分钟誊写答案时间），音频仅播放一次。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 侧栏：答题卡 -->
+    <aside class="panel" id="sidePanel" style="display:none">
+      <div class="panel-head">
+        <h3 class="panel-title">📝 答题卡</h3>
+        <span class="panel-sub" id="sideSectionInfo"></span>
+      </div>
+      <div class="answer-sheet-stats">
+        <div class="stat-pill"><span class="num done" id="statDone">0</span><span class="lbl">已作答</span></div>
+        <div class="stat-pill"><span class="num left" id="statLeft">0</span><span class="lbl">未作答</span></div>
+        <div class="stat-pill"><span class="num" id="statTotal">0</span><span class="lbl">总题数</span></div>
+      </div>
+      <div id="answerSheet"></div>
+    </aside>
+  </div>
+
+  <!-- 底部题目导航 -->
+  <nav class="nav-bar">
+    <div class="nav-legend">
+      <span class="lg"><span class="swatch done"></span>已答</span>
+      <span class="lg"><span class="swatch todo"></span>未答</span>
+    </div>
+    <div class="nav-scroll"><div class="question-nav" id="questionNav"></div></div>
+    <span class="nav-copyright">© 2026 Riley Bite</span>
+  </nav>
+
+  <!-- 导入弹窗 -->
+  <div class="modal-backdrop" id="importModal" style="display:none">
+    <div class="modal">
+      <div class="modal-header"><h3>📥 导入听力题目</h3><button class="modal-close" data-close="importModal">×</button></div>
+      <div class="modal-body">
+        <div class="modal-tabs">
+          <button class="modal-tab active" data-tab="json">上传 JSON</button>
+          <button class="modal-tab" data-tab="text">粘贴文本</button>
+          <button class="modal-tab" data-tab="sample">示例题目</button>
+        </div>
+        <div class="modal-tab-panel active" data-panel="json">
+          <div class="field">
+            <label>选择 JSON 文件（结构见 samples/listening_sample.json）</label>
+            <label class="file-input-label">
+              <span style="font-size:30px">📄</span>
+              <span>点击选择或拖入题目 JSON 文件</span>
+              <input type="file" id="jsonFileInput" accept=".json,application/json">
+            </label>
+          </div>
+          <div class="field">
+            <label>或直接粘贴 JSON 内容</label>
+            <textarea id="jsonText" placeholder='{ "title": "...", "sections": [...] }'></textarea>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-ghost" data-close="importModal">取消</button>
+            <button class="btn btn-primary" id="btnParseJson">解析并加载</button>
+          </div>
+        </div>
+        <div class="modal-tab-panel" data-panel="text">
+          <div class="field">
+            <label>按以下格式粘贴题目（详细说明见首页）：</label>
+            <textarea id="textInput" placeholder="## 测试标题&#10;时长: 40分钟&#10;&#10;### Section 1&#10;1. Customer name: ____&#10;答案: Sarah&#10;..."></textarea>
+          </div>
+          <div class="modal-foot">
+            <button class="btn btn-ghost" data-close="importModal">取消</button>
+            <button class="btn btn-primary" id="btnParseText">解析并加载</button>
+          </div>
+        </div>
+        <div class="modal-tab-panel" data-panel="sample">
+          <div class="field">
+            <label>内置示例：听力真题风格测试（含填空 / 单选 / 匹配 / TRUE-FALSE）</label>
+            <button class="btn btn-primary" id="btnLoadSample">加载内置听力示例</button>
+            <a class="btn btn-ghost" href="samples/listening_sample.json" download="listening_sample.json" style="margin-left:8px">⬇ 下载 JSON 模板</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 结果弹窗 -->
+  <div class="modal-backdrop" id="resultModal" style="display:none">
+    <div class="modal">
+      <div class="modal-header"><h3>📊 成绩分析</h3><button class="modal-close" data-close="resultModal">×</button></div>
+      <div class="modal-body" id="resultBody"></div>
+      <div class="modal-body" style="padding-top:0">
+        <div class="modal-foot">
+          <button class="btn btn-ghost" data-close="resultModal">关闭</button>
+          <button class="btn btn-primary" id="btnExportAnswers">导出答案 JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/samples.js"></script>
+  <script src="js/listening.js"></script>
+</body>
+</html>

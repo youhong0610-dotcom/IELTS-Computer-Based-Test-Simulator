@@ -1,0 +1,43 @@
+{
+  "id": "sample_listening_1",
+  "title": "听力示例测试（真题风格）",
+  "duration_minutes": 40,
+  "sections": [
+    {
+      "id": "s1",
+      "title": "Section 1",
+      "subtitle": "Questions 1-5",
+      "instructions": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
+      "questions": [
+        { "id": "l1", "type": "fill_blank", "question": "Customer name: ______", "answer": "Sarah Johnson", "score": 1 },
+        { "id": "l2", "type": "fill_blank", "question": "Phone number: ______", "answer": "07700 900123", "score": 1 },
+        { "id": "l3", "type": "multiple_choice", "question": "What kind of room does the customer want?",
+          "options": ["A. A single room", "B. A double room", "C. A family room"], "answer": "B", "score": 1 },
+        { "id": "l4", "type": "fill_blank", "question": "Number of nights: ______", "answer": "3", "score": 1 },
+        { "id": "l5", "type": "multiple_choice", "question": "How will the customer pay?",
+          "options": ["A. By cash", "B. By credit card", "C. By bank transfer"], "answer": "B", "score": 1 }
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "Section 2",
+      "subtitle": "Questions 6-10",
+      "instructions": "Answer the questions below with NO MORE THAN TWO WORDS AND/OR A NUMBER.",
+      "questions": [
+        { "id": "l6", "type": "fill_blank", "question": "What time does the museum open? ______", "answer": "9:30", "score": 1 },
+        { "id": "l7", "type": "true_false_not_given", "question": "The museum has free entry on weekends.", "answer": "FALSE", "score": 1 },
+        { "id": "l8", "type": "matching",
+          "question": "Match each attraction with the correct opening day.",
+          "options": ["A. Monday", "B. Wednesday", "C. Friday", "D. Sunday"],
+          "items": [
+            { "id": "l8a", "text": "The castle gardens", "answer": "B" },
+            { "id": "l8b", "text": "The old railway", "answer": "D" },
+            { "id": "l8c", "text": "The science centre", "answer": "A" }
+          ] },
+        { "id": "l9", "type": "fill_blank", "question": "The guided tour lasts ______ minutes.", "answer": "45", "score": 1 },
+        { "id": "l10", "type": "multiple_choice", "question": "What is recommended to book in advance?",
+          "options": ["A. The restaurant", "B. The evening concert", "C. The boat trip"], "answer": "B", "score": 1 }
+      ]
+    }
+  ]
+}

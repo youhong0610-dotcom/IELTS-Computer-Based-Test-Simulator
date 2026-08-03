@@ -1,0 +1,70 @@
+RILEY BITE SOFTWARE LICENSE
+============================
+Version 1.0, 2026
+
+Copyright (c) 2026 Riley Bite. All rights reserved.
+
+
+中文版
+------
+
+1. 授权范围（免费使用）
+   任何人可免费下载本软件的源代码与文件，并用于个人学习、研究、教学、
+   备考练习等非商业用途。
+
+2. 禁止二次分发
+   未经版权所有者（Riley Bite）事先书面授权，任何个人或组织不得以任何形式
+   对本软件（包括源代码、成品页面、示例文件）进行二次分发，包括但不限于：
+   - 转载、转售、出租、出借；
+   - 上传至其他网站、代码托管平台（GitHub / Gitee 等）、应用商店或镜像站点；
+   - 打包后作为独立产品或其它产品的一部分对外提供；
+   - 在任何公开渠道以可下载 / 可获取的形式再次发布。
+
+3. 修改
+   允许 fork 并私下修改源代码供个人使用；未经授权，不得将修改后的版本在
+   公开渠道展示或再分发。
+
+4. 署名与保留声明
+   如经版权所有者书面授权进行分发，必须完整保留本许可协议全文与版权声明，
+   不得删除或修改版权标识「Riley Bite」。
+
+5. 免责声明
+   本软件按「现状」提供，作者不对其适用性、准确性、完整性与安全性作任何明示
+   或暗示的担保。因使用本软件而导致的任何直接或间接损失，作者不承担任何责任。
+
+
+English
+-------
+
+1. GRANT OF USE (FREE)
+   Anyone may download the source code and files of this software free of charge
+   and use them for personal learning, research, teaching, exam preparation, or
+   other non-commercial purposes.
+
+2. NO REDISTRIBUTION WITHOUT AUTHORIZATION
+   Without the prior written permission of the copyright owner (Riley Bite), no
+   individual or organization may redistribute this software (including its
+   source code, built pages, or sample files) in any form, including but not
+   limited to:
+   - reposting, reselling, renting, or lending;
+   - uploading to other websites, code hosting platforms (e.g. GitHub, Gitee),
+     app stores, or mirror sites;
+   - bundling and publishing it as a standalone product or as part of another
+     product; or
+   - making it available for download or access on any public channel.
+
+3. MODIFICATION
+   Forking and privately modifying the source code for personal use is permitted.
+   Without authorization, modified versions may not be publicly displayed or
+   redistributed.
+
+4. ATTRIBUTION
+   If redistribution is authorized in writing by the copyright owner, this
+   license text and the copyright notice must be retained in full, and the
+   "Riley Bite" copyright mark may not be removed or altered.
+
+5. DISCLAIMER
+   THIS SOFTWARE IS PROVIDED "AS IS". THE AUTHOR MAKES NO WARRANTIES, EXPRESS OR
+   IMPLIED, REGARDING ITS FITNESS, ACCURACY, COMPLETENESS, OR SECURITY. THE AUTHOR
+   SHALL NOT BE LIABLE FOR ANY DIRECT OR INDIRECT DAMAGES ARISING FROM THE USE OF
+   THIS SOFTWARE.

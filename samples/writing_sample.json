@@ -1,0 +1,26 @@
+{
+  "id": "sample_writing_1",
+  "title": "写作示例测试",
+  "duration_minutes": 60,
+  "tasks": [
+    {
+      "id": "w1",
+      "title": "Task 1",
+      "type": "task1",
+      "word_limit": 150,
+      "time_minutes": 20,
+      "prompt": "The chart below shows the percentage of households in the UK owning different types of pets in 2010 and 2020.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.\n\nWrite at least 150 words.",
+      "chart_url": "",
+      "sample_answer": "The bar chart compares the proportion of UK households owning three types of pets — cats, dogs and fish — in 2010 and 2020.\n\nOverall, cats were the most popular pets in both years, although the gap between cats and dogs narrowed over the decade. Fish ownership remained the least common throughout the period.\n\nIn 2010, 26% of households owned a cat, compared with 22% owning a dog and just 8% owning fish. By 2020, cat ownership had fallen slightly to 24%, while the figure for dog ownership rose to 23%. The proportion of households with fish increased only marginally, reaching 9%.\n\nIn conclusion, while the overall popularity of pet ownership stayed broadly stable, cats lost some ground to dogs between 2010 and 2020, and fish remained a minority choice."
+    },
+    {
+      "id": "w2",
+      "title": "Task 2",
+      "type": "task2",
+      "word_limit": 250,
+      "time_minutes": 40,
+      "prompt": "Some people believe that university students should study subjects that they are passionate about, while others think that universities should only offer subjects that are useful for future careers.\n\nDiscuss both these views and give your own opinion.\n\nWrite at least 250 words.",
+      "sample_answer": "There is an ongoing debate about whether universities should allow students to follow their passions or focus exclusively on vocational subjects. While both positions have merit, I believe that a balance between the two is the most sensible approach.\n\nOn the one hand, studying a subject one is passionate about has clear benefits. Students who genuinely enjoy their field are more likely to stay motivated, work hard and produce high-quality research. History, philosophy and the arts, for example, develop critical thinking and creativity, which are highly valued by employers in a wide range of industries. Furthermore, many of the most important discoveries were made by researchers who were simply following their curiosity rather than chasing a job.\n\nOn the other hand, there is a strong practical argument for career-oriented education. With tuition fees rising around the world, many students need to be confident that their degree will lead to stable employment. Subjects such as engineering, medicine and computer science often lead directly to well-paid jobs, and universities have a responsibility to help graduates compete in the labour market.\n\nIn my view, universities should not be forced to choose between the two. A diverse curriculum that includes both liberal arts and vocational courses is the best way to serve both students and society. Students should be encouraged to combine their interests with practical skills — for instance, a student passionate about history could also take courses in data analysis.\n\nIn conclusion, although passion and career usefulness can sometimes seem to conflict, I believe the ideal university system integrates both, allowing individuals to develop both their interests and their employability."
+    }
+  ]
+}
